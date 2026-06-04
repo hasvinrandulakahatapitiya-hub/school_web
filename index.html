@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EduFlow Manager | Combined Academic Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background text-on-surface antialiased">
+
+    <header class="bg-surface dark:bg-surface-container-highest flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop w-full h-16 shadow-sm sticky top-0 z-50">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white overflow-hidden shadow-md">
+                <img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu4LdRRPewnBZ6gTs9iCrDcl5oE0HAIGa_e_d7cSiAzbmDhc7gT7Iyz2KIcIuxeJe58_FOLiisuBahxNG7i9DG830vN8dEMm9J84Bv0tRi3s9ZAoqwy8N6D3SBI-T1g3oqY2O9I2imm8yyD3Nkh6ptiHpJru9nO-x3FHpMnAnRyc4MaDCl6PF48J8CqWLK9XTya0KiVHpeaoor3pBic4DkA-1g3S_C7pdlFfR0jwhg12otqKIP8IJXX6cWP-VCrnLIrKA7MIjVE9c"/>
+            </div>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">EduFlow Manager</h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+                <span class="material-symbols-outlined text-primary">notifications</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <nav class="fixed left-0 top-0 h-screen z-40 hidden lg:flex flex-col w-72 rounded-r-xl bg-surface-container-low dark:bg-surface-container-lowest shadow-lg pt-20 px-4">
+            <div class="mb-8 px-4">
+                <h2 class="text-primary font-bold text-lg">Principal Office</h2>
+                <p class="text-on-surface-variant text-sm">Excel Academy / St. Xavier</p>
+                <p class="text-on-surface-variant text-xs opacity-60">ID: ADMIN-001</p>
+            </div>
+            <div class="space-y-2" id="desktop-menu">
+                <button onclick="switchPage('page-home', this)" class="menu-btn w-full flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-semibold transition-all">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-body-md">Dashboard</span>
+                </button>
+                <button onclick="switchPage('page-student-profile', this)" class="menu-btn w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+                    <span class="material-symbols-outlined">school</span>
+                    <span class="font-body-md">Students</span>
+                </button>
+                <button onclick="switchPage('page-teacher-profile', this)" class="menu-btn w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+                    <span class="material-symbols-outlined">badge</span>
+                    <span class="font-body-md">Teachers</span>
+                </button>
+                <button onclick="switchPage('page-attendance', this)" class="menu-btn w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+                    <span class="material-symbols-outlined">fingerprint</span>
+                    <span class="font-body-md">Attendance</span>
+                </button>
+                <button onclick="switchPage('page-calendar', this)" class="menu-btn w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span class="font-body-md">Calendar</span>
+                </button>
+                <button onclick="switchPage('page-reports', this)" class="menu-btn w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span class="font-body-md">Reports</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="flex-1 lg:ml-72 p-6 md:p-10 mb-20 lg:mb-0">
+            
+            <div id="page-home" class="app-page active-page">
+                <main class="w-full max-w-7xl mx-auto space-y-8">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-3xl font-extrabold text-primary tracking-tight">System Dashboard</h2>
+                            <p class="text-sm text-on-secondary-container mt-1">Real-time school performance analytics</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined">groups</span></div>
+                            <div>
+                                <p class="text-sm text-on-secondary-container font-medium">Total Students</p>
+                                <h3 class="text-2xl font-bold text-primary">1,248</h3>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined">person_match</span></div>
+                            <div>
+                                <p class="text-sm text-on-secondary-container font-medium">Total Staff</p>
+                                <h3 class="text-2xl font-bold text-primary">84</h3>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600"><span class="material-symbols-outlined">how_to_reg</span></div>
+                            <div>
+                                <p class="text-sm text-on-secondary-container font-medium">Attendance Today</p>
+                                <h3 class="text-2xl font-bold text-emerald-600">94.2%</h3>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600"><span class="material-symbols-outlined">warning</span></div>
+                            <div>
+                                <p class="text-sm text-on-secondary-container font-medium">Flagged Absences</p>
+                                <h3 class="text-2xl font-bold text-amber-600">12</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="glass-card rounded-2xl p-6 shadow-sm">
+                                <h3 class="text-lg font-bold text-primary mb-4">Quick Shortcuts</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                    <button onclick="switchPage('page-attendance', null)" class="p-4 bg-surface-container hover:bg-surface-variant rounded-xl flex flex-col items-center justify-center text-center gap-2 transition-colors">
+                                        <span class="material-symbols-outlined text-primary text-3xl">fingerprint</span>
+                                        <span class="text-xs font-semibold">Mark Attendance</span>
+                                    </button>
+                                    <button onclick="switchPage('page-student-profile', null)" class="p-4 bg-surface-container hover:bg-surface-variant rounded-xl flex flex-col items-center justify-center text-center gap-2 transition-colors">
+                                        <span class="material-symbols-outlined text-primary text-3xl">search</span>
+                                        <span class="text-xs font-semibold">Find Student</span>
+                                    </button>
+                                    <button onclick="switchPage('page-calendar', null)" class="p-4 bg-surface-container hover:bg-surface-variant rounded-xl flex flex-col items-center justify-center text-center gap-2 transition-colors">
+                                        <span class="material-symbols-outlined text-primary text-3xl">calendar_today</span>
+                                        <span class="text-xs font-semibold">School Calendar</span>
+                                    </button>
+                                    <button onclick="switchPage('page-reports', null)" class="p-4 bg-surface-container hover:bg-surface-variant rounded-xl flex flex-col items-center justify-center text-center gap-2 transition-colors">
+                                        <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                                        <span class="text-xs font-semibold">View Reports</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="glass-card rounded-2xl p-6 shadow-sm">
+                                <h3 class="text-lg font-bold text-primary mb-4">Upcoming Academic Events</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-3 pb-3 border-b border-surface-variant">
+                                        <div class="bg-primary/10 text-primary px-2 py-1 rounded text-center min-w-[48px]">
+                                            <p class="text-xs font-bold uppercase">June</p>
+                                            <p class="text-lg font-extrabold">15</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-primary">Term Examination Starts</p>
+                                            <p class="text-xs text-on-secondary-container">All grades, regular school hours</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="bg-amber-500/10 text-amber-700 px-2 py-1 rounded text-center min-w-[48px]">
+                                            <p class="text-xs font-bold uppercase">June</p>
+                                            <p class="text-lg font-extrabold">22</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-amber-700">Poson Poya Holiday</p>
+                                            <p class="text-xs text-on-secondary-container">School closed for students & staff</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <div id="page-attendance" class="app-page">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-primary">Attendance Management</h2>
+                        <p class="text-sm text-on-secondary-container mt-1">Review live class records and modern verification statuses</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button class="bg-white border border-surface-variant hover:bg-surface-container px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm inline-flex items-center gap-2">
+                            <span class="material-symbols-outlined text-lg">filter_list</span> Filter
+                        </button>
+                        <button class="bg-primary text-white hover:opacity-90 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-md inline-flex items-center gap-2">
+                            <span class="material-symbols-outlined text-lg">add</span> New Entry
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-surface-variant/40 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low border-b border-surface-variant text-xs font-bold uppercase tracking-wider text-on-secondary-container">
+                                    <th class="px-6 py-4">Student Info</th>
+                                    <th class="px-6 py-4">Class</th>
+                                    <th class="px-6 py-4">Time Out / In</th>
+                                    <th class="px-6 py-4">Verification</th>
+                                    <th class="px-6 py-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-surface-container text-sm text-on-background">
+                                <tr class="hover:bg-surface-container-low/40 transition-colors">
+                                    <td class="px-6 py-4 flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">KP</div>
+                                        <div>
+                                            <p class="font-semibold">Kasun Perera</p>
+                                            <p class="text-xs text-on-secondary-container font-mono">ID: STU-8921</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-medium">Grade 11-B</td>
+                                    <td class="px-6 py-4 font-mono text-xs">07:42 AM</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Fingerprint
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right"><button class="text-primary hover:underline text-xs font-bold">Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-calendar" class="app-page">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-primary">Calendar & Holidays</h2>
+                    <p class="text-sm text-on-secondary-container mt-1">Configure academic periods, specific term guidelines, and school holidays.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-sm border border-surface-variant/40">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-primary">June 2026</h3>
+                            <div class="flex items-center gap-2">
+                                <button class="p-1.5 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">chevron_left</span></button>
+                                <button class="p-1.5 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">chevron_right</span></button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-on-secondary-container mb-4">
+                            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-amber-600">Sat</div><div class="text-amber-600">Sun</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-sm font-medium">
+                            <div class="p-3 text-gray-300">25</div><div class="p-3 text-gray-300">26</div><div class="p-3 text-gray-300">27</div><div class="p-3 text-gray-300">28</div><div class="p-3 text-gray-300">29</div><div class="p-3 text-gray-300">30</div><div class="p-3 bg-surface-container rounded-xl font-bold">1</div>
+                            <div class="p-3 bg-surface-container rounded-xl">2</div><div class="p-3 bg-surface-container rounded-xl">3</div><div class="p-3 bg-primary text-white rounded-xl font-bold">4</div><div class="p-3 bg-surface-container rounded-xl">5</div><div class="p-3 bg-surface-container rounded-xl">6</div><div class="p-3 bg-amber-100 text-amber-800 rounded-xl">7</div><div class="p-3 bg-amber-100 text-amber-800 rounded-xl">8</div>
+                            <div class="p-3 bg-surface-container rounded-xl">9</div><div class="p-3 bg-surface-container rounded-xl">10</div><div class="p-3 bg-surface-container rounded-xl">12</div><div class="p-3 bg-surface-container rounded-xl">13</div><div class="p-3 bg-surface-container rounded-xl">14</div><div class="p-3 bg-amber-100 text-amber-800 rounded-xl">15</div><div class="p-3 bg-amber-500 text-white rounded-xl font-bold">15</div>
+                            <div class="p-3 bg-surface-container rounded-xl">16</div><div class="p-3 bg-surface-container rounded-xl">17</div><div class="p-3 bg-surface-container rounded-xl">18</div><div class="p-3 bg-surface-container rounded-xl">19</div><div class="p-3 bg-surface-container rounded-xl">20</div><div class="p-3 bg-amber-100 text-amber-800 rounded-xl">21</div><div class="p-3 bg-amber-600 text-white rounded-xl font-bold">22</div>
+                            <div class="p-3 bg-surface-container rounded-xl">23</div><div class="p-3 bg-surface-container rounded-xl">24</div><div class="p-3 bg-surface-container rounded-xl">25</div><div class="p-3 bg-surface-container rounded-xl">26</div><div class="p-3 bg-surface-container rounded-xl">27</div><div class="p-3 bg-amber-100 text-amber-800 rounded-xl">28</div><div class="p-3 bg-surface-container rounded-xl">29</div>
+                            <div class="p-3 bg-surface-container rounded-xl">30</div><div class="p-3 text-gray-300">1</div><div class="p-3 text-gray-300">2</div><div class="p-3 text-gray-300">3</div><div class="p-3 text-gray-300">4</div><div class="p-3 text-gray-300">5</div><div class="p-3 text-gray-300">6</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-surface-variant/40 space-y-6">
+                        <h3 class="text-lg font-bold text-primary">Configure Event / Holiday</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-on-secondary-container mb-2">Event Title</label>
+                                <input type="text" placeholder="e.g. Mid-Term Holiday" class="w-full rounded-xl border-surface-variant bg-surface-container-low focus:ring-primary focus:border-primary text-sm"/>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-on-secondary-container mb-2">Type</label>
+                                <select class="w-full rounded-xl border-surface-variant bg-surface-container-low focus:ring-primary focus:border-primary text-sm">
+                                    <option>Public Holiday</option>
+                                    <option>Academic Milestone</option>
+                                    <option>Staff Workshop</option>
+                                </select>
+                            </div>
+                            <button class="w-full py-3 bg-primary text-white font-bold rounded-xl shadow-md hover:opacity-90 active:scale-95 text-sm">Save to Calendar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-student-profile" class="app-page">
+                <section class="mb-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-primary mb-2">Student Profile Directory</h2>
+                            <p class="text-on-surface-variant">Lookup active comprehensive cards using their specific portal ID number.</p>
+                        </div>
+                        <div class="relative w-full md:w-96">
+                            <input id="student-search-input" class="w-full h-14 pl-12 pr-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-sm" placeholder="Student ID (e.g., STU-8921)" type="text"/>
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">search</span>
+                            <button onclick="triggerStudentSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:opacity-90 active:scale-95">Search</button>
+                        </div>
+                    </div>
+                </section>
+                <div class="bento-grid" id="student-profile-card">
+                    <div class="col-span-12 lg:col-span-8 bg-white rounded-3xl p-8 shadow-[0_4px_12px_rgba(52,0,117,0.06)] border border-primary/5 relative overflow-hidden">
+                        <div class="flex flex-col md:flex-row gap-8 items-start relative z-10">
+                            <div class="w-40 h-40 rounded-2xl overflow-hidden shadow-xl ring-4 ring-primary-fixed">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Student Portrait"/>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-3 mb-2">
+                                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Verified Student</span>
+                                    <span class="text-on-surface-variant font-mono text-sm">ID: STU-8921</span>
+                                </div>
+                                <h3 class="font-headline-lg text-2xl font-bold text-on-surface mb-1">Kasun Perera</h3>
+                                <p class="text-primary font-semibold text-base mb-4">Grade 11 - Science Division</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+                                        <span class="material-symbols-outlined text-primary">family_restroom</span>
+                                        <div>
+                                            <p class="text-[10px] uppercase text-on-surface-variant font-bold">Guardian</p>
+                                            <p class="font-semibold text-sm text-on-surface">M. Perera (Father)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+                                        <span class="material-symbols-outlined text-primary">call</span>
+                                        <div>
+                                            <p class="text-[10px] uppercase text-on-surface-variant font-bold">Emergency Contact</p>
+                                            <p class="font-semibold text-sm text-on-surface">+94 71 998 2210</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-4 bg-primary text-white rounded-3xl p-8 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-headline-md text-xl font-bold mb-6">Performance Index</h4>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center border-b border-white/20 pb-2"><span class="text-sm text-white/70">Average Grade</span><span class="text-xl font-extrabold text-tertiary-fixed">A- (84.5%)</span></div>
+                                <div class="flex justify-between items-center border-b border-white/20 pb-2"><span class="text-sm text-white/70">Attendance Rate</span><span class="text-xl font-extrabold text-emerald-300">96.8%</span></div>
+                                <div class="flex justify-between items-center"><span class="text-sm text-white/70">Conduct Standing</span><span class="text-sm bg-white/20 px-3 py-1 rounded-full font-bold">Excellent</span></div>
+                            </div>
+                        </div>
+                        <button onclick="switchPage('page-reports', null)" class="mt-6 w-full py-3.5 bg-tertiary-fixed text-on-tertiary-fixed font-bold rounded-2xl text-sm">Generate Full Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-teacher-profile" class="app-page">
+                <section class="mb-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div>
+                            <h2 class="font-headline-lg text-3xl font-bold text-primary mb-2">Teacher Profile Management</h2>
+                            <p class="text-on-surface-variant">Search for teachers using their school identification number.</p>
+                        </div>
+                        <div class="relative w-full md:w-96">
+                            <input id="teacher-search-input" class="w-full h-14 pl-12 pr-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-sm" placeholder="Identification Number (e.g., TCH-2024-042)" type="text"/>
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">search</span>
+                            <button onclick="triggerTeacherSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold">Search</button>
+                        </div>
+                    </div>
+                </section>
+                <div class="bento-grid" id="teacher-profile-card">
+                    <div class="col-span-12 lg:col-span-8 bg-white rounded-3xl p-8 shadow-[0_4px_12px_rgba(52,0,117,0.06)] border border-primary/5 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-fixed rounded-bl-full opacity-20"></div>
+                        <div class="flex flex-col md:flex-row gap-8 items-start relative z-10">
+                            <div class="w-40 h-40 rounded-2xl overflow-hidden shadow-xl ring-4 ring-primary-fixed">
+                                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuiKU-z07jEGKpp_enQLeM7Kl2_6-u-xUCOCyszB6p_fNfRDlrsLFp1bW6JEG3oqCKnmMQhcACiroGWsWqC_EqprN3S58SMTrs143iNWRawulHnIeL6ys1qclfeWmqBroHlApCenrnOChVRHfoc0RUFX4Q74llLbEGB0FfUMHW-sVJC2d32tfeu9ptNNf2XlBaE2JHi17redfz7xirz9e1QKlXTd312N0eSE6pqXL94aPYvGR9pt1aBUWrHrE1wfSi-pzujZQ-VP8" alt="Teacher Portrait"/>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-3 mb-2">
+                                    <span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Active</span>
+                                    <span class="text-on-surface-variant font-mono text-sm">ID: TCH-2024-042</span>
+                                </div>
+                                <h3 class="font-headline-lg text-2xl font-bold text-on-surface mb-1">Mrs. K. A. Nimalka Perera</h3>
+                                <p class="text-primary font-semibold text-lg mb-6">Senior Physics Lecturer</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+                                        <span class="material-symbols-outlined text-on-tertiary-container">history_edu</span>
+                                        <div>
+                                            <p class="text-[10px] uppercase text-on-surface-variant font-bold">Department</p>
+                                            <p class="font-semibold text-on-surface text-sm">Science Faculty</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+                                        <span class="material-symbols-outlined text-on-tertiary-container">calendar_today</span>
+                                        <div>
+                                            <p class="text-[10px] uppercase text-on-surface-variant font-bold">Joined Date</p>
+                                            <p class="font-semibold text-on-surface text-sm">Jan 12, 2018</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-4 bg-primary text-white rounded-3xl p-8 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-headline-md text-lg font-bold mb-6">Contact Information</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <span class="material-symbols-outlined text-tertiary-fixed text-sm">mail</span>
+                                    <div>
+                                        <p class="text-[10px] text-white/60">Email Address</p>
+                                        <p class="text-sm font-medium">nimalka.p@stxavier.edu</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="material-symbols-outlined text-tertiary-fixed text-sm">call</span>
+                                    <div>
+                                        <p class="text-[10px] text-white/60">Phone Number</p>
+                                        <p class="text-sm font-medium">+94 77 123 4567</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="mt-6 w-full py-3 bg-tertiary-fixed text-on-tertiary-fixed font-bold rounded-xl text-xs">Send Message</button>
+                    </div>
+                    <div class="col-span-12 md:col-span-4 bg-white rounded-3xl p-6 shadow-sm border border-primary/5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h5 class="font-bold text-on-surface text-sm">Class Assignments</h5>
+                            <span class="material-symbols-outlined text-primary">groups</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-surface-container rounded-xl">
+                                <span class="font-semibold text-xs">12 - B (Science)</span>
+                                <span class="text-[10px] bg-primary text-white px-2 py-0.5 rounded">Primary</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 bg-surface-container-high rounded-3xl p-6 shadow-sm overflow-hidden relative">
+                        <div class="flex items-center justify-between mb-6">
+                            <h5 class="font-bold text-on-surface text-sm">Teaching Schedule</h5>
+                        </div>
+                        <div class="flex gap-4 overflow-x-auto pb-2">
+                            <div class="min-w-[140px] bg-white p-4 rounded-2xl shadow-sm border-b-4 border-primary">
+                                <p class="text-[10px] font-bold text-on-surface-variant mb-1">Monday</p>
+                                <p class="text-base font-bold text-primary">08:30 AM</p>
+                                <p class="text-[10px] text-on-surface-variant">Lab 12-B</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-reports" class="app-page">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-primary">Academic Analytics & Reports</h2>
+                    <p class="text-sm text-on-secondary-container mt-1">Generate dynamic administrative statistical overviews instantly</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-surface-variant/40">
+                        <h3 class="text-base font-bold text-primary mb-4">Performance Insights</h3>
+                        <div class="h-48 bg-surface-container rounded-2xl flex items-center justify-center text-on-secondary-container text-xs font-mono">
+                            [ Chart Visualization: Progress Analytics ]
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-surface-variant/40">
+                        <h3 class="text-base font-bold text-primary mb-4">Attendance Frequency Distribution</h3>
+                        <div class="h-48 bg-surface-container rounded-2xl flex items-center justify-center text-on-secondary-container text-xs font-mono">
+                            [ Chart Visualization: Presence Rates ]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 lg:hidden px-2 pb-safe bg-surface dark:bg-surface-container-highest shadow-[0_-4px_12px_rgba(52,0,117,0.1)] rounded-t-xl">
+        <button onclick="switchPage('page-home', null)" class="flex flex-col items-center justify-center text-primary active:scale-90">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-sm text-[10px]">Home</span>
+        </button>
+        <button onclick="switchPage('page-attendance', null)" class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90">
+            <span class="material-symbols-outlined">fingerprint</span>
+            <span class="font-label-sm text-[10px]">Enroll</span>
+        </button>
+        <button onclick="switchPage('page-calendar', null)" class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90">
+            <span class="material-symbols-outlined">event_note</span>
+            <span class="font-label-sm text-[10px]">Logs</span>
+        </button>
+        <button onclick="switchPage('page-student-profile', null)" class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90">
+            <span class="material-symbols-outlined">search</span>
+            <span class="font-label-sm text-[10px]">Search</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
